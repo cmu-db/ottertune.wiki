@@ -21,4 +21,4 @@
     vagrant ssh
     ```
 
-5. Now go to the Getting Started step
+5. Now move on to the [Getting Started](https://github.com/cmu-db/ottertune/wiki/Getting-Started) instructions
