@@ -1,7 +1,7 @@
 Before initializing OtterTune's development website, make sure that you have followed the [Quick Setup with Vagrant](https://github.com/cmu-db/ottertune/wiki/Installation#quick-setup-with-vagrant) instructions and are connected to the running Vagrant machine over SSH.
 
 ## Initialize the website & load the database
-From the home directory, navigate to the top-level website directory in the ottertune repo. Initialize the OtterTune website and then load the test_website fixture to create a fake user with existing applications and data already loaded.
+From the home directory, navigate to the top-level website directory in the ottertune repo. Initialize the OtterTune website and then load the `test_website` fixture to create a fake user with existing applications and data already loaded.
 
 **WARNING**: This will delete everything from the website's database and reload it with fake data for testing/development.
 ```sh
