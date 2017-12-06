@@ -1,35 +1,28 @@
 Before initializing OtterTune's development website, make sure that you have followed the [Quick Setup with Vagrant](https://github.com/cmu-db/ottertune/wiki/Installation#quick-setup-with-vagrant) instructions and are connected to the running Vagrant machine over SSH.
 
-1. From the home directory, navigate to the top-level website directory in the ottertune repo:
+## Initialize the website & load the database
+From the home directory, navigate to the top-level website directory in the ottertune repo. Initialize the OtterTune website and then load the test_website fixture to create a fake user with existing applications and data already loaded.
 
-    ```sh
-    cd ottertune/server/website
-    ```
+**WARNING**: This will delete everything from the website's database and reload it with fake data for testing/development.
+```sh
+cd ottertune/server/website
+fab create_test_website
+```
+## Start the server and load the URL in your browser
+Start the development server:
 
-2. Initialize the OtterTune website and load the test_website fixture into the database:
+```sh
+fab start_debug_server
+```
 
-    ```sh
-    fab create_test_website
-    ```
+Now open up a browser on your host machine and navigate to `http://localhost:8000`. You should see OtterTune's login page being served from the VM that was setup by Vagrant. Sign in as the fake user using the following credentials:
 
-    **WARNING**: This will destroy the website's existing database and create a new one.
+* username: `user`
+* password: `abcd123`
 
-    This will create a fake user with existing applications and data already loaded.
+## Explore the website structure
+Click on the link to the user's `test_project`. We see that the user has two applications:
 
-3. Start the development server:
+1. A __basic__ application for uploading and visualizing the values of the DBMS's internal runtime metrics for different knob configurations. Explore the user's basic_application app to see the graphs, tables, and other visualizations that OtterTune provides for comparing the performance of different workloads and/or knob configurations.
 
-    ```sh
-    fab start_debug_server
-    ```
-
-4. Now open up a browser on your host machine and navigate to `http://localhost:8000`. You should see OtterTune's login page being served from the VM that was setup by Vagrant.
-
-5. Sign in as the fake user with the following credentials:
-    * username: `user`
-    * password: `abcd123`
-
-6. Click on the link to the user's `test_project`. The user has two applications: (1) a *basic* application for uploading and visualizing the DBMS's internal runtime metrics for different knob configurations, and (2) a *tuning* application (session) where OtterTune recommend new DBMS knob configurations that to optimize a target objective specified by the user (in this example it's the throughput).
-
-OtterTune chooses the next knob configuration for the user  try next to try using information from the user's knob/metric data collected in the tuning session so far as well as the knob/metric data stored in its repository from previous tuning sessions. The basic application 
-
-3. 
+2. A __tuning__ application (or session) where OtterTune recommends new DBMS knob configurations that optimize a target objective specified by the user (in this session, it's the throughput). OtterTune chooses the next DBMS knob configuration based on the knowledge it has gathered so far about the user's workload as well as the knowledge that it has gained from tuning DBMSs for other workloads in the past. 
