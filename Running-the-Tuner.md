@@ -28,7 +28,7 @@ fab process_data
 **Note:** This step will no longer be necessary once the Workload Characterization & Knob Identification components in OtterTune's ML pipeline are implemented as background tasks (WIP).
 
 ### Generate a single data sample
-Create one knob/metric sample and upload it to the fake user's `tuning_application` repository:
+Create one knob/metric sample and upload it to the test user's `tuning_application` repository:
 
 ```sh
 python script/controller_simulator/data_generator.py 1 1
