@@ -1,0 +1,1 @@
+Before initializing OtterTune's development website, make sure that you have followed the 
