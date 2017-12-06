@@ -1,5 +1,5 @@
 ## The Automated Tuner Component
-The Automated Tuner component is the only piece of OtterTune's ML pipeline that is actively executed during a tuning session. New tuning sessions proceed as follows:
+The Automated Tuner component is the only part of OtterTune's ML pipeline that is actively executed during a tuning session. New tuning sessions proceed as follows:
 
 1. The user specifies the target objective when creating the new tuning application (right now this always defaults to the throughput)
 
