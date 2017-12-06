@@ -1,0 +1,9 @@
+### Home
+* [Home](https://github.com/cmu-db/ottertune/wiki)
+
+### Installation
+* [Installation](https://github.com/cmu-db/ottertune/wiki/Installation)
+
+### Development
+* [Getting Started](https://github.com/cmu-db/ottertune/wiki/Getting-Started)
+* [Data Generator](https://github.com/cmu-db/ottertune/wiki/Data-Generator)
