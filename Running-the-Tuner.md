@@ -3,7 +3,7 @@ The Automated Tuner component is the only part of OtterTune's ML pipeline that i
 
 1. The user specifies the target objective when creating the new tuning application (right now this always defaults to the throughput)
 
-2. The controller starts the first *observation period*, which is a period of time where it observes the application's workload while it is being executed/replayed. When the observation period ends, the controller collects the DBMS's current knob configuration and internal runtime metrics from the DBMS and sends them to the server.
+2. The controller starts the first *observation period*, which is a period of time where it observes the application's workload while it is being executed/replayed. When the observation period ends, the controller collects the current knob configuration and internal runtime metrics from the DBMS and sends them to the server.
 
 3. The server stores the knob/metric data it receives from the controller in its repository and then uses its internal ML models to choose which DBMS knob configuration the user should run next. The next knob configuration is returned to the user.
 
