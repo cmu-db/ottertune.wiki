@@ -34,4 +34,10 @@ Create one knob/metric sample and upload it to the fake user's `tuning_applicati
 python script/controller_simulator/data_generator.py 1 1
 python script/controller_simulator/upload_data.py script/controller_simulator/generated_data 0987654321
 ```
-See the [Data Generation](https://github.com/cmu-db/ottertune/wiki/Data-Generator) page to learn how to generate/load data into the website.
+See [Data Generation](https://github.com/cmu-db/ottertune/wiki/Data-Generator) to learn how to generate/load data into the website.
+
+### Checking the status of the task
+Follow the link to the user's `tuning_application` app. Then click on the Result ID (link) of the newest result provided in the Filtered Results table (this is probably the result with the highest ResultId). The overall status of the Celery tasks is listed in the Result Info table as `Status`. Following the link provided in the `Status` row displays the debug output for each Celery task that was executed. 
+
+Now follow the Status link to re the status of the Celery tasks. If the  
+
