@@ -2,7 +2,7 @@
 * [Home](https://github.com/cmu-db/ottertune/wiki)
 
 ### Installation
-* [Quick Setup with Vagrant](https://github.com/cmu-db/ottertune/wiki/Installation)
+* [Quick VM Setup with Vagrant](https://github.com/cmu-db/ottertune/wiki/Quick-Setup-with-Vagrant)
 
 ### Development
 * [Getting Started](https://github.com/cmu-db/ottertune/wiki/Getting-Started)
