@@ -11,7 +11,7 @@ python script/controller_simulator/data_generator.py 2 5
 The generated data will be output into the directory `script/controller/simulator/generated_data`.
 
 ## How to upload data
-The [upload_data.py](https://github.com/cmu-db/ottertune/blob/master/server/website/script/controller_simulator/upload_data.py) script uploads workload results for a given application. It takes two command-line arguments: (1) the path to the directory where the data is stored, and (2) the application's upload code (learn where an application's upload code is located). For example, to upload the data we just generated to the fake user's basic_application, run:
+The [upload_data.py](https://github.com/cmu-db/ottertune/blob/master/server/website/script/controller_simulator/upload_data.py) script uploads workload results for a given application. It takes two command-line arguments: (1) the path to the directory where the data is stored, and (2) the application's upload code (see [finding the upload code](https://github.com/cmu-db/ottertune/wiki/Finding-an-Application's-Upload-Code)). For example, to upload the data we just generated to the test user's basic_application, run:
 
 ```sh
 python script/controller_simulator/upload_data.py script/controller_simulator/generated_data 1234567890
