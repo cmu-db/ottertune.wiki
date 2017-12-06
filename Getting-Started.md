@@ -1,13 +1,15 @@
 Before initializing OtterTune's development website, make sure that you have followed the [Quick Setup with Vagrant](https://github.com/cmu-db/ottertune/wiki/Installation#quick-setup-with-vagrant) instructions and are connected to the running Vagrant machine over SSH.
 
 ## Initialize the website & load the database
-From the home directory, navigate to the top-level website directory in the ottertune repo. Initialize the OtterTune website and then load the `test_website` fixture to create a fake user with existing applications and data already loaded.
+First, verify that ottertune exists in the VM user's home directory, and then navigate to the [website's root directory](https://github.com/cmu-db/ottertune/tree/master/server/website). Next, to initialize the OtterTune website and load the `test_website` fixture, run:
 
 **WARNING**: This will delete everything from the website's database and reload it with fake data for testing/development.
 ```sh
 cd ottertune/server/website
 fab create_test_website
 ```
+This will create a test user with two applications. One of the applications already has data loaded into it.
+
 ## Start the server and load the URL in your browser
 Start the development server:
 
@@ -15,7 +17,7 @@ Start the development server:
 fab start_debug_server
 ```
 
-Now open up a browser on your host machine and navigate to `http://localhost:8000`. You should see OtterTune's login page being served from the VM that was setup by Vagrant. Sign in as the fake user using the following credentials:
+Now open up a browser on your host machine and navigate to `http://localhost:8000`. You should see OtterTune's login page being served from the VM that was setup by Vagrant. Sign in as the test user using the following credentials:
 
 * username: `user`
 * password: `abcd123`
