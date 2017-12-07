@@ -23,4 +23,17 @@ This page shows how to set up a custom VM using the provided Vagrantfile. Vagran
 
 5. The different options for bringing down the VM are listed here: https://www.vagrantup.com/intro/getting-started/teardown.html  
 
-5. Now move on to the [Getting Started](https://github.com/cmu-db/ottertune/wiki/Getting-Started) guide
+6. Now move on to the [Getting Started](https://github.com/cmu-db/ottertune/wiki/Getting-Started) guide
+
+### Updating the VM
+After making changes to the Vagrantfile or bootstrap.sh, the VM needs to be provisioned again for those changes to take effect.
+
+If the VM is running:
+```sh
+vagrant reload --provision
+```
+
+Otherwise:
+```sh
+vagrant up --provision
+```
