@@ -1,7 +1,7 @@
 ## The Automated Tuner Component
 The Automated Tuner component is the only part of OtterTune's ML pipeline that is actively executed during a tuning session. New tuning sessions proceed as follows:
 
-1. The user specifies the target objective when creating the new tuning application (right now this always defaults to the throughput)
+1. The user specifies the target objective when creating the new tuning session (right now this always defaults to the throughput)
 
 2. The controller starts the first *observation period*, which is a period of time where it observes the application's workload while it is being executed/replayed. When the observation period ends, the controller collects the current knob configuration and internal runtime metrics from the DBMS and sends them to the server.
 
@@ -28,7 +28,7 @@ fab process_data
 **Note:** This step will no longer be necessary once the Workload Characterization & Knob Identification components in OtterTune's ML pipeline are implemented as background tasks (WIP).
 
 ### Generate a single data sample
-Create one knob/metric sample and upload it to the test user's `tuning_application` repository:
+Create one knob/metric sample and upload it to the test user's `tuning_session` repository:
 
 ```sh
 python script/controller_simulator/data_generator.py 1 1
@@ -37,7 +37,7 @@ python script/controller_simulator/upload_data.py script/controller_simulator/ge
 See [Data Generation](https://github.com/cmu-db/ottertune/wiki/Data-Generator) to learn how to generate/load data into the website.
 
 ### Checking the status of the task
-Follow the link to the user's `tuning_application` app. Then click on the Result ID (link) of the newest result provided in the Filtered Results table (this is probably the result with the highest ResultId). The overall status of the Celery tasks is listed in the Result Info table as `Status`. Following the link provided in the `Status` row displays the debug output for each Celery task that was executed. 
+Follow the link to the user's `tuning_session` session. Then click on the Result ID (link) of the newest result provided in the Filtered Results table (this is probably the result with the highest ResultId). The overall status of the Celery tasks is listed in the Result Info table as `Status`. Following the link provided in the `Status` row displays the debug output for each Celery task that was executed. 
 
 Now follow the Status link to re the status of the Celery tasks. If the  
 
