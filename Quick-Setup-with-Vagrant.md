@@ -1,4 +1,4 @@
-This page shows how to set up a custom VM using the provided Vagrantfile. Vagrant handles the installation of dependencies and other common setup tasks. This means that the VM is "ready to use" once it's been initialized.
+This page shows how to set up a custom VM using the provided Vagrantfile. Vagrant handles the installation of dependencies and other common setup tasks. This means that the VM is ready to use once it's been initialized.
 
 1. Install Git and Vagrant (if needed).
 
