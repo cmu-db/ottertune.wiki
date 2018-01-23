@@ -19,14 +19,6 @@ This section discusses how to run the automated tuner. These directions assume t
 2. The website's database has been preloaded with the `test_website` fixture (see [Getting Started](https://github.com/cmu-db/ottertune/wiki/Getting-Started))
 3. You are executing the commands from the [website's root directory](https://github.com/cmu-db/ottertune/tree/master/server/website)
 
-### Pre-process the knob/metric data from past tuning sessions
-Aggregate all of the historical performance data in OtterTune's repository that collected from tuning other applications:
-
-```sh
-fab process_data
-```
-**Note:** This step will no longer be necessary once the Workload Characterization & Knob Identification components in OtterTune's ML pipeline are implemented as background tasks (WIP).
-
 ### Generate a single data sample
 Create one knob/metric sample and upload it to the test user's `tuning_session` repository:
 
