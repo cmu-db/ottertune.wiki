@@ -8,7 +8,7 @@ We use Google's style/format conventions:
 
 ## Source Validator Script
 
-We provide a source code validation script that performs the following checks:
+We provide a [source code validation script](https://github.com/cmu-db/ottertune/blob/master/script/validators/source_validator.py) that performs the following checks:
 
 * check_pylint: Runs [pylint](http://pylint.readthedocs.io/en/latest/user_guide/) on the python source code
 
@@ -44,7 +44,7 @@ python script/validators/source_validator.py server/analysis server/website/fabf
 python script/validators/source_validator.py --staged-files  # validates all files staged for commit (git)
 ```
 ## Formatter Script
-We provide a formatting script that automatically formats source code files and adds headers. For python, it uses the autopep8 module to fix the formatting. Note that since autopep8 uses pycodestyle to detect the style errors it should fix all (or most) of them; however, it does not use pylint so it may not fix all of its reported errors.
+We provide a [formatting script](https://github.com/cmu-db/ottertune/blob/master/script/formatting/formatter.py) that automatically formats source code files and adds headers. For python, it uses the autopep8 module to fix the formatting. Note that since autopep8 uses pycodestyle to detect the style errors it should fix all (or most) of them; however, it does not use pylint so it may not fix all of its reported errors.
 
 Usage(`python script/formatting/formatter.py -h`):
 
@@ -68,7 +68,7 @@ optional arguments:
 
 ## Pre-commit Git Hook
 
-We provide a pre-commit git hook script that, when enabled, will run the source validation script on any modified files staged for commit. The commit will succeed only if the source validation script passes.
+We provide a [pre-commit git hook script](https://github.com/cmu-db/ottertune/blob/master/script/git-hooks/pre-commit) that, when enabled, will run the source validation script on any modified files staged for commit. The commit will succeed only if the source validation script passes.
 
 To enable, do the following:
 ```
@@ -77,7 +77,7 @@ ln -s ../../script/git-hooks/pre-commit ./pre-commit
 ```
 
 ## Pylint
-We use [pylint](http://pylint.readthedocs.io/en/latest/user_guide/) to help analyze our source code using a custom configuration file.
+We use [pylint](http://pylint.readthedocs.io/en/latest/user_guide/) to help analyze our source code using a [custom configuration file](https://github.com/cmu-db/ottertune/blob/master/script/formatting/config/pylintrc).
 
 To run pylint on its own, use:
 `pylint --rcfile=script/formatting/config/pylintrc [path(s)]` 
@@ -97,7 +97,7 @@ def format_dir(dir_path, update_header, format_code):
 ```
 
 ## Pycodestyle
-We also use [pycodestyle](https://pycodestyle.readthedocs.io/en/latest/index.html) to help analyze our source code using a custom configuration file.
+We also use [pycodestyle](https://pycodestyle.readthedocs.io/en/latest/index.html) to help analyze our source code using a [custom configuration file](https://github.com/cmu-db/ottertune/blob/master/script/formatting/config/pycodestyle).
 
 To run pycodestyle on its own, use:
 `pycodestyle --config=script/formatting/config/pycodestyle [path(s)]`
