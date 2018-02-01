@@ -1,4 +1,3 @@
-# Style & Formatting
 This section outlines OtterTune's style/formatting guidelines and helper scripts.
 
 ## Style Guides
