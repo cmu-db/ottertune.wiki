@@ -66,13 +66,23 @@ optional arguments:
   --staged-files      Apply the selected action(s) to all staged files (git)
 ```
 
+## Pre-commit Git Hook
+
+We provide a pre-commit git hook script that, when enabled, will run the source validation script on any modified files staged for commit. The commit will succeed only if the source validation script passes.
+
+To enable, do the following:
+```
+cd .git/hooks
+ln -s ../../script/git-hooks/pre-commit ./pre-commit
+```
+
 ## Pylint
-We use `pylint` to help analyze our source code using a custom configuration file.
+We use [pylint](http://pylint.readthedocs.io/en/latest/user_guide/) to help analyze our source code using a custom configuration file.
 
 To run pylint on its own, use:
-`pylint --rcfile=script/formatting/config/pylintrc [file_path]` 
+`pylint --rcfile=script/formatting/config/pylintrc [path(s)]` 
 
-Pylint does a thorough analysis on the source code. But sometimes it reports false errors. Other times, you might want pylint to ignore a specific error on some line of code.
+Pylint is thorough, but sometimes it reports false errors that you will need to disable. You might also want pylint to ignore a specific error on a line of code for other reasons.
 
 To disable an error message on a particular line of code, you can add an inline comment of the form: `# pylint: disable=[message-code]`.
 
@@ -85,3 +95,11 @@ def format_dir(dir_path, update_header, format_code):
             file_path = subdir + os.path.sep + file_path
             format_file(file_path, update_header, format_code)
 ```
+
+## Pycodestyle
+We also use [pycodestyle](https://pycodestyle.readthedocs.io/en/latest/index.html) to help analyze our source code using a custom configuration file.
+
+To run pycodestyle on its own, use:
+`pycodestyle --config=script/formatting/config/pycodestyle [path(s)]`
+
+Like pylint, you can also ignore an error message on a line by using an inline comment of the form: `# pycodestyle: disable=[error_code]`.
