@@ -9,9 +9,11 @@ We use Google's style/format conventions:
 
 We provide a [source code validation script](https://github.com/cmu-db/ottertune/blob/master/script/validators/source_validator.py) that performs the following checks:
 
-* check_pylint: Runs [pylint](http://pylint.readthedocs.io/en/latest/user_guide/) on the python source code
+* check_pylint: Runs [pylint](http://pylint.readthedocs.io/en/latest/user_guide/) on the Python source code
 
-* check_pycodestyle: Runs [pycodestyle](https://pycodestyle.readthedocs.io/en/latest/index.html) on the python source code
+* check_pycodestyle: Runs [pycodestyle](https://pycodestyle.readthedocs.io/en/latest/index.html) on the Python source code
+
+* check_java_checkstyle: Runs [checkstyle](http://checkstyle.sourceforge.net/) on the Java source code
 
 * check_illegal_patterns: Checks that the source code does not use any illegal statements (e.g., `print`)
 
@@ -36,23 +38,26 @@ optional arguments:
 Usage examples:
 
 ```
-python script/validators/source_validator.py  # validates all source files in the ottertune repo
+# Validate all source files in the ottertune repo:
+python script/validators/source_validator.py
 
-python script/validators/source_validator.py server/analysis server/website/fabfile.py  # validates all files in the analysis directory and fabfile.py
+# Validate all files in the analysis directory and the file fabfile.py
+python script/validators/source_validator.py server/analysis server/website/fabfile.py
 
-python script/validators/source_validator.py --staged-files  # validates all files staged for commit (git)
+# Validate all files staged for commit (git)
+python script/validators/source_validator.py --staged-files
 ```
 ## Formatter Script
-We provide a [formatting script](https://github.com/cmu-db/ottertune/blob/master/script/formatting/formatter.py) that automatically formats source code files and adds headers. For python, it uses the autopep8 module to fix the formatting. Note that since autopep8 uses pycodestyle to detect the style errors it should fix all (or most) of them; however, it does not use pylint so it may not fix all of its reported errors.
+We provide a [formatting script](https://github.com/cmu-db/ottertune/blob/master/script/formatting/formatter.py) that automatically formats source code files and adds headers. For python, it uses [autopep8](https://pypi.python.org/pypi/autopep8) to fix the formatting. Note that since autopep8 uses pycodestyle to detect the style errors it should fix all (or most) of them; however, it does not use pylint so it may not fix all of its reported errors. For Java, it uses [google-java-format](https://github.com/google/google-java-format) to automatically format the source files. Similar to Python, google-java-format will fix most but possibly not all of the errors reported by checkstyle.
 
-Usage(`python script/formatting/formatter.py -h`):
+Usage (`python script/formatting/formatter.py -h`):
 
 ```
 usage: formatter.py [-h] [--no-update-header] [--no-format-code]
                     [--staged-files]
                     [PATH [PATH ...]]
 
-Formats python source files in place
+Formats Python/Java source files in place
 
 positional arguments:
   PATH                Files or directories to (recursively) apply the actions
@@ -60,8 +65,8 @@ positional arguments:
 
 optional arguments:
   -h, --help          show this help message and exit
-  --no-update-header  Do not update the source file headers
-  --no-format-code    Do not format the source files use autopep8
+  --no-update-header  Do not update the Python/Java source file headers
+  --no-format-code    Do not format the Python/Java source files
   --staged-files      Apply the selected action(s) to all staged files (git)
 ```
 
@@ -76,16 +81,18 @@ ln -s ../../script/git-hooks/pre-commit ./pre-commit
 ```
 
 ## Pylint
-We use [pylint](http://pylint.readthedocs.io/en/latest/user_guide/) to help analyze our source code using a [custom configuration file](https://github.com/cmu-db/ottertune/blob/master/script/formatting/config/pylintrc).
+We use [pylint](http://pylint.readthedocs.io/en/latest/user_guide/) to help analyze our Python source code using a [custom configuration file](https://github.com/cmu-db/ottertune/blob/master/script/formatting/config/pylintrc).
 
 To run pylint on its own, use:
-`pylint --rcfile=script/formatting/config/pylintrc [path(s)]` 
+```
+pylint --rcfile=script/formatting/config/pylintrc [path(s)]
+``` 
 
 Pylint is thorough, but sometimes it reports false errors that you will need to disable. You might also want pylint to ignore a specific error on a line of code for other reasons.
 
 To disable an error message on a particular line of code, you can add an inline comment of the form: `# pylint: disable=[message-code]`.
 
-In the example below, pylint is outputing a (false) message that o`s.walk(dir_path)` is not iterable. We disable it using the `not-an-iterable` message code:
+In the example below, pylint is outputing a (false) message that `os.walk(dir_path)` is not iterable. We disable it using the `not-an-iterable` message code:
 
 ```python
 def format_dir(dir_path, update_header, format_code):
@@ -96,9 +103,27 @@ def format_dir(dir_path, update_header, format_code):
 ```
 
 ## Pycodestyle
-We also use [pycodestyle](https://pycodestyle.readthedocs.io/en/latest/index.html) to help analyze our source code using a [custom configuration file](https://github.com/cmu-db/ottertune/blob/master/script/formatting/config/pycodestyle).
+We also use [pycodestyle](https://pycodestyle.readthedocs.io/en/latest/index.html) to help analyze our Python source code using a [custom configuration file](https://github.com/cmu-db/ottertune/blob/master/script/formatting/config/pycodestyle).
 
 To run pycodestyle on its own, use:
-`pycodestyle --config=script/formatting/config/pycodestyle [path(s)]`
+```
+pycodestyle --config=script/formatting/config/pycodestyle [path(s)]
+```
 
 Like pylint, you can also ignore an error message on a line by using an inline comment of the form: `# pycodestyle: disable=[error_code]`.
+
+
+## Checkstyle
+We use [checkstyle](http://checkstyle.sourceforge.net/) to help analyze our Java source code using a [custom configuration file](https://github.com/cmu-db/ottertune/blob/master/script/formatting/config/google_checks.xml).
+
+To run checkstyle on its own, you must first make sure the jar file is downloaded. Starting from the top ottertune directory, run:
+```
+cd controller
+gradle downloadJars
+cd ..
+```
+Then to run checkstyle, use:
+```
+java -jar controller/build/libs/checkstyle-8.8-all.jar -c script/formatting/config/google_checks.xml script/formatting/config/google_checks.xml [path(s)]
+```
+
