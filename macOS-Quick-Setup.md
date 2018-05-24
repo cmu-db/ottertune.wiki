@@ -29,5 +29,5 @@ to your .bash_profile or .profile. The server can then be started with rabbitmq-
 
 #### Install the packages
 ```
-brew install -r requirements.txt
+pip3 install -r requirements.txt
 ```
