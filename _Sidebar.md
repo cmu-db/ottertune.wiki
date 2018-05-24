@@ -4,6 +4,7 @@
 ### Installation
 * [Quick VM Setup with Vagrant](https://github.com/cmu-db/ottertune/wiki/Quick-Setup-with-Vagrant)
 * [Linux Quick Start](https://github.com/cmu-db/ottertune/wiki/Linux-Quick-Setup)
+* [macOS Quick Start](https://github.com/cmu-db/ottertune/wiki/macOS-Quick-Setup)
 
 ### Development
 * [Getting Started](https://github.com/cmu-db/ottertune/wiki/Getting-Started)
