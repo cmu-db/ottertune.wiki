@@ -12,3 +12,9 @@
 * [Running the Tuner](https://github.com/cmu-db/ottertune/wiki/Running-the-Tuner)
 * [Finding the Upload Code](https://github.com/cmu-db/ottertune/wiki/Finding-a-Session's-Upload-Code)
 * [Style & Formatting](https://github.com/cmu-db/ottertune/wiki/Style-&-Formatting)
+
+### Development Notes
+* [Architecture Overview](https://github.com/cmu-db/ottertune/wiki/Architecture)
+* [Server-side](https://github.com/cmu-db/ottertune/wiki/server-side)
+* [Client-side](https://github.com/cmu-db/ottertune/wiki/client-side)
+* [ML Pipeline](https://github.com/cmu-db/ottertune/wiki/ML-Pipeline)
