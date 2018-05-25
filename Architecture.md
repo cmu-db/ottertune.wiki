@@ -1,1 +1,1 @@
-![architecture](https://github.com/cmu-db/ottertune/wiki/architecture.pdf)  
+[[/images/architecture.png]]
