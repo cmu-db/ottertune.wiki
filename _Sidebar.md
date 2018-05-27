@@ -13,6 +13,9 @@
 * [Finding the Upload Code](https://github.com/cmu-db/ottertune/wiki/Finding-a-Session's-Upload-Code)
 * [Style & Formatting](https://github.com/cmu-db/ottertune/wiki/Style-&-Formatting)
 
+### Development 
+* [Getting Started](https://github.com/cmu-db/ottertune/wiki/Getting-Started-ottertune)
+
 ### Development Notes
 * [Architecture Overview](https://github.com/cmu-db/ottertune/wiki/Architecture)
 * [Server-side](https://github.com/cmu-db/ottertune/wiki/server-side)
