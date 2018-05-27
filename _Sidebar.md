@@ -6,7 +6,7 @@
 * [Linux Quick Start](https://github.com/cmu-db/ottertune/wiki/Linux-Quick-Setup)
 * [macOS Quick Start](https://github.com/cmu-db/ottertune/wiki/macOS-Quick-Setup)
 
-### Development Test Website
+### Development (Test Website)
 * [Getting Started](https://github.com/cmu-db/ottertune/wiki/Getting-Started)
 * [Data Generator](https://github.com/cmu-db/ottertune/wiki/Data-Generator)
 * [Running the Tuner](https://github.com/cmu-db/ottertune/wiki/Running-the-Tuner)
