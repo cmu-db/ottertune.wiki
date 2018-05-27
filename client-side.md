@@ -13,8 +13,13 @@ The client side consists of a driver and a controller. The driver controls all t
 ## Installation
 #### CentOS
 * Note: You can use Postgres 9.2 ~ 9.6 or Postgres 10.0. Here is an example of installing Postgres 9.3.
+
 `sudo yum install postgresql93-devel.x86_64 postgresql93.x86_64  postgresql93-server.x86_64 postgresql-server`
+
 `sudo service postgresql93 initdb`
+
 `sudo service postgresql93 start`
+
 `sudo yum install git.x86_64 ant.noarch`
+
 `sudo pip install fabric==1.10.2`
