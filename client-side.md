@@ -22,9 +22,11 @@ The client side consists of a driver and a controller. The driver controls all t
 `sudo service postgresql93 start`
 
 * Install git and ant
+
 `sudo yum install git.x86_64 ant.noarch`
 
 * Install fabric.
+
 `sudo pip install fabric==1.10.2`
 
 * Install java. (Note: you may need both Java 1.7 and Java 1.8. `oltpbench` compiles well with Java 1.7 and the driver currently only supports Java 1.8.)
@@ -32,6 +34,7 @@ The client side consists of a driver and a controller. The driver controls all t
 `sudo yum install java-1.7.0-openjdk.x86_64 java-1.7.0-openjdk-devel.x86_64 java-1.8.0-openjdk.x86_64 java-1.8.0-openjdk-devel.x86_64`
 
 * Install gradle.
+
 `wget https://services.gradle.org/distributions/gradle-3.4.1-bin.zip`
 
 `sudo mkdir /opt/gradle`
