@@ -1,6 +1,8 @@
 ## Client
 The client side consists of a driver and a controller. The driver controls all the control flow of the client's side and the controller collects DBMS knobs and metrics data.
 
+[[images/client_side.png]]
+
 * 1 - The driver first clears cache and restarts the database. It also checks the disk usage exceeds the maximum usage (a threshold defined by the user). If so, the driver will drop the experiment database and reload the benchmark to ensure there is enough space to carry out the experiment and for the controller to collect DBMS knobs and metrics data.
 * 2 - The driver then runs the `oltpbenchmark` as a background job. When the benchmark is ready to begin measurement, the driver sends a signal to the controller to start the experiment and waits for the benchmark to finish. The length of the experiment's observation time is defined in the benchmark configuration file. 
 * 3 - The controller first collects knobs and metrics data before the observation. Then it waits until the driver sends another signal.
