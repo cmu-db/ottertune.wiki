@@ -11,15 +11,20 @@ The client side consists of a driver and a controller. The driver controls all t
 * 6 - If the server has successfully generated the next configuration, the driver will query the new configuration from the server and install it to the database.
 
 ## Installation
+
 #### CentOS
-* Note: You can use Postgres 9.2 ~ 9.6 or Postgres 10.0. Here is an example of installing Postgres 9.3.
-
-`sudo yum install postgresql93-devel.x86_64 postgresql93.x86_64  postgresql93-server.x86_64 postgresql-server`
-
+* Install and start Postgres. (Note: You can use Postgres 9.2 ~ 9.6 or Postgres 10.0. Here is an example of installing Postgres 9.3.)
+`sudo yum install postgresql93-devel.x86_64 postgresql93.x86_64 postgresql93-server.x86_64 postgresql-server`
 `sudo service postgresql93 initdb`
-
 `sudo service postgresql93 start`
-
+* Install git and ant
 `sudo yum install git.x86_64 ant.noarch`
-
+* Install fabric.
 `sudo pip install fabric==1.10.2`
+* Install java. (Note: you may need both Java 1.7 and Java 1.8. `oltpbench` compiles well with Java 1.7 and the driver currently only supports Java 1.8.)
+`sudo yum install java-1.7.0-openjdk.x86_64 java-1.7.0-openjdk-devel.x86_64 java-1.8.0-openjdk.x86_64 java-1.8.0-openjdk-devel.x86_64`
+* Install gradle.
+`wget https://services.gradle.org/distributions/gradle-3.4.1-bin.zip`
+`sudo mkdir /opt/gradle`
+`sudo unzip -d /opt/gradle gradle-3.4.1-bin.zip`
+`export PATH=$PATH:/opt/gradle/gradle-3.4.1/bin`
