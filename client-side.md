@@ -12,7 +12,7 @@ The client side consists of a driver and a controller. The driver controls all t
 
 ## Installation
 
-#### CentOS
+#### Amazon Linux/CentOS
 * Install and start Postgres. (Note: You can use Postgres 9.2 ~ 9.6 or Postgres 10.0. Here is an example of installing Postgres 9.3.)
 
 `sudo yum install postgresql93-devel.x86_64 postgresql93.x86_64 postgresql93-server.x86_64 postgresql-server`
