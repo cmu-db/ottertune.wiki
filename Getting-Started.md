@@ -1,3 +1,5 @@
+This section introduces how to create a test website initialized with fake data. We are writing the documentation on how to use OtterTune to tune the real world database in another development section. 
+
 Before initializing OtterTune's development website, make sure that you have followed the [Quick Setup with Vagrant](https://github.com/cmu-db/ottertune/wiki/Installation#quick-setup-with-vagrant) instructions and are connected to the running Vagrant machine over SSH.
 
 ## Initialize the website & load the database
