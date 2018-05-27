@@ -1,4 +1,4 @@
-## Client
+## Description
 The client side consists of a driver and a controller. The driver controls all the control flow of the client's side and the controller collects DBMS knobs and metrics data.
 
 [[images/client_side.png]]
@@ -9,3 +9,12 @@ The client side consists of a driver and a controller. The driver controls all t
 * 4 - After the `oltpbenchmark` finishes its measurement, the driver sends a terminate signal to the controller. Upon receiving the signal, the controller collects the metrics data again. The controller will format all collected knobs and metrics data along with a metadata summary (i.e. database name and version, observation length, start/end time, workload name) as json files and send those files back to the driver. 
 * 5 - The driver uploads all the DBMS data the controller collected to the server. The driver will receive a unique token from the server and use the token to check periodically whether the server has finished with a recommended new configuration.
 * 6 - If the server has successfully generated the next configuration, the driver will query the new configuration from the server and install it to the database.
+
+## Installation
+#### CentOS
+* Note: You can use Postgres 9.2 ~ 9.6 or Postgres 10.0. Here is an example of installing Postgres 9.3.
+`sudo yum install postgresql93-devel.x86_64 postgresql93.x86_64  postgresql93-server.x86_64 postgresql-server`
+`sudo service postgresql93 initdb`
+`sudo service postgresql93 start`
+`sudo yum install git.x86_64 ant.noarch`
+`sudo pip install fabric==1.10.2`
