@@ -61,6 +61,10 @@ https://www.postgresql.org/download/linux/ubuntu/
 
 `sudo pip3 install fabric==1.10.2`
 
+* Install Java 8
+`sudo add-apt-repository ppa:webupd8team/java`
+`sudo apt-get update`
+`sudo apt-get install oracle-java8-installer`
 
 * Install gradle.
 
