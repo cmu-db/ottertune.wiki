@@ -42,3 +42,32 @@ The client side consists of a driver and a controller. The driver controls all t
 `sudo unzip -d /opt/gradle gradle-3.4.1-bin.zip`
 
 `export PATH=$PATH:/opt/gradle/gradle-3.4.1/bin`
+
+#### Ubuntu
+* Install Postgres. (Note: You can use Postgres 9.2 ~ 9.6 or Postgres 10.0. Here is an example of installing Postgres 9.3.)
+
+Update Apt Repo: 
+https://www.postgresql.org/download/linux/ubuntu/
+
+
+`sudo apt-get install postgresql-9.3`
+
+
+* Install ant, git and pip
+
+`sudo apt-get install ant git python3-pip`
+
+* Install fabric.
+
+`sudo pip3 install fabric==1.10.2`
+
+
+* Install gradle.
+
+`wget https://services.gradle.org/distributions/gradle-3.4.1-bin.zip`
+
+`sudo mkdir /opt/gradle`
+
+`sudo unzip -d /opt/gradle gradle-3.4.1-bin.zip`
+
+`export PATH=$PATH:/opt/gradle/gradle-3.4.1/bin`
