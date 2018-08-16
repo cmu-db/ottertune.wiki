@@ -59,7 +59,7 @@ https://www.postgresql.org/download/linux/ubuntu/
 
 * Install fabric.
 
-`sudo pip3 install fabric==1.10.2`
+`sudo pip3 install fabric3`
 
 * Install Java 8
 
