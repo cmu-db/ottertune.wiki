@@ -7,7 +7,7 @@ First, verify that the ottertune directory exists in the VM user's home director
 
 **WARNING**: This will delete everything from the website's database and reload it with fake data for testing/development.
 ```sh
-cd ottertune/server/website
+cd /ottertune/server/website
 fab create_test_website
 ```
 This will create a test user with two sessions. One of the sessions already has data loaded into it.
