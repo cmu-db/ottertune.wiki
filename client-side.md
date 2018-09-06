@@ -4,13 +4,28 @@ The client side consists of a driver and a controller. The driver controls all t
 [[images/client_side.png]]
 
 * 1 - The driver first clears cache and restarts the database. It also checks the disk usage exceeds the maximum usage (a threshold defined by the user). If so, the driver will drop the experiment database and reload the benchmark to ensure there is enough space to carry out the experiment and for the controller to collect DBMS knobs and metrics data.
-* 2 - The driver then runs the `oltpbenchmark` as a background job. When the benchmark is ready to begin measurement, the driver sends a signal to the controller to start the experiment and waits for the benchmark to finish. The length of the experiment's observation time is defined in the benchmark configuration file. 
+* 2 - The driver then runs the `oltpbenchmark` as a background job. `oltpbenchmark` is a benchmark suite for relational databases (https://github.com/oltpbenchmark/oltpbench) . When the benchmark is ready to begin measurement, the driver sends a signal to the controller to start the experiment and waits for the benchmark to finish. The length of the experiment's observation time is defined in the benchmark configuration file. 
 * 3 - The controller first collects knobs and metrics data before the observation. Then it waits until the driver sends another signal.
 * 4 - After the `oltpbenchmark` finishes its measurement, the driver sends a terminate signal to the controller. Upon receiving the signal, the controller collects the metrics data again. The controller will format all collected knobs and metrics data along with a metadata summary (i.e. database name and version, observation length, start/end time, workload name) as json files and send those files back to the driver. 
 * 5 - The driver uploads all the DBMS data the controller collected to the server. The driver will receive a unique token from the server and use the token to check periodically whether the server has finished with a recommended new configuration.
 * 6 - If the server has successfully generated the next configuration, the driver will query the new configuration from the server and install it to the database.
 
+
+## Get Started
+#### Controller Configuration
+
+Sample configuration files are under the directory `ottertune/client/controller/config/`. You need to update the info in your file.  Currently you do not need to care about `upload_code` and `upload_url` in controller configuration file, because the driver will handle uploading results to the server and you will set them in driver configuration file. To specify the path of controller configuration, you may want to change `controller_config` in driver configuration.
+
+#### Driver Configuration
+
+`ottertune/client/driver/driver_config.json`
+
+#### OLTP-Bench Configuration
+
 ## Installation
+
+#### Ubuntu
+See [Linux Quick Start](https://github.com/cmu-db/ottertune/wiki/Linux-Quick-Setup) in the Wiki Page.
 
 #### Amazon Linux/CentOS
 * Install and start Postgres. (Note: You can use Postgres 9.2 ~ 9.6 or Postgres 10.0. Here is an example of installing Postgres 9.3.)
@@ -42,33 +57,3 @@ The client side consists of a driver and a controller. The driver controls all t
 `sudo unzip -d /opt/gradle gradle-3.4.1-bin.zip`
 
 `export PATH=$PATH:/opt/gradle/gradle-3.4.1/bin`
-
-#### Ubuntu
-* Install Postgres. (Note: You can use Postgres 9.2 ~ 9.6 or Postgres 10.0. Here is an example of installing Postgres 9.3.)
-
-Update Apt Repo: 
-https://www.postgresql.org/download/linux/ubuntu/
-
-
-`sudo apt-get install postgresql-9.3`
-
-
-* Install ant, git and pip
-
-`sudo apt-get install ant git python3-pip`
-
-* Install fabric.
-
-`sudo pip3 install fabric3`
-
-* Install Java 8
-
-`sudo add-apt-repository ppa:webupd8team/java`
-
-`sudo apt-get update`
-
-`sudo apt-get install oracle-java8-installer`
-
-* Install gradle.
-
-`sudo apt install gradle`
