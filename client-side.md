@@ -18,9 +18,15 @@ Sample configuration files are under the directory `ottertune/client/controller/
 
 #### Driver Configuration
 
-`ottertune/client/driver/driver_config.json`
+Driver Configuration file is located at `ottertune/client/driver/driver_config.json`. It includes your database information, `oltpbench` information, and controller information. `upload_url` is the url of OtterTune server website, `upload_code`is unique in each session of the server website. You can set `save_path` to save collected information of target DBMSs for each trial loop. 
 
 #### OLTP-Bench Configuration
+Currently we use [oltpbench](https://github.com/oltpbenchmark/oltpbench) to run workloads in the observation period (default is 5mins). You may change OLTP-Bench configuration to update workload information. The path can be specified in `oltpbench_config` in the driver configuration.
+
+#### Run Loops
+After setting the above three configurations, you can run the loop in the description above. In each loop, it collects target DBMS info, uploads to the server, gets new recommended configuration, installs the config and restarts DBMS. Users can continue to run loops until they are satisfied with the recommended configuration. Functions are defined in the driver file ottertune/client/driver/fabfile.py
+
+`fab loop` runs one single loop. `fab run_loops:max_iter=10` runs 10 loops. You can set max_iter to change the maximum iterations.  
 
 ## Installation
 
