@@ -1,4 +1,4 @@
-In the client-side, you need to change configuration files and `fab run_loops`, there are more descriptions in [client-side Wiki page](https://github.com/cmu-db/ottertune/wiki/client-side). In the server-side, you can follow the instructions below and [server-side Wiki page](https://github.com/cmu-db/ottertune/wiki/server-side)
+After installation steps described in [Linux Quick Setup](https://github.com/cmu-db/ottertune/wiki/Linux-Quick-Setup), you can start both client side and server side in OtterTune. In the client-side, you need to change configuration files and `fab run_loops`, there are more descriptions in [client-side Wiki page](https://github.com/cmu-db/ottertune/wiki/client-side). In the server-side, you can follow the instructions below and [server-side Wiki page](https://github.com/cmu-db/ottertune/wiki/server-side)
 
 ### Create the database
 In OtterTune server side, it needs a database to store all the website data. You may want to create a database in MySQL if it does not already exist.
