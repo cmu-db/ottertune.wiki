@@ -46,6 +46,6 @@ https://www.postgresql.org/download/linux/ubuntu/
 ```
 sudo apt-get update
 sudo apt-get install git python3-pip python3-dev python-mysqldb python3-tk rabbitmq-server libmysqlclient-dev libssl-dev mysql-server
-pip3 install --upgrade setuptools
+sudo pip3 install --upgrade setuptools
 sudo pip3 install -r ottertune/server/website/requirements.txt
 ```
