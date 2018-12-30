@@ -14,7 +14,11 @@ git clone https://github.com/cmu-db/ottertune.git
 ### Client-side Setup
 * Install ant, git and pip
 
-`sudo apt-get install ant git python3-pip`
+```
+sudo apt-get update
+sudo apt-get install ant git python3-pip
+sudo pip3 install --upgrade setuptools
+```
 
 * Install fabric
 
