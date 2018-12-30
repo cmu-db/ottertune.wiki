@@ -16,7 +16,7 @@ git clone https://github.com/cmu-db/ottertune.git
 
 ```
 sudo apt-get update
-sudo apt-get install ant git python3-pip
+sudo apt-get install ant git python3-pip python3-dev python3-tk libssl-dev
 sudo pip3 install --upgrade setuptools
 ```
 
