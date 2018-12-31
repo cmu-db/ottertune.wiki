@@ -21,7 +21,14 @@ Sample configuration files are under the directory `ottertune/client/controller/
 Driver Configuration file is located at `ottertune/client/driver/driver_config.json`. It includes your database information, `oltpbench` information, and controller information. `upload_url` is the url of OtterTune server website, `upload_code`is unique in each session of the server website. You can set `save_path` to save collected information of target DBMSs for each trial loop. 
 
 #### OLTP-Bench Configuration
-Currently we use [oltpbench](https://github.com/oltpbenchmark/oltpbench) to run workloads in the observation period (default is 5mins). You may change OLTP-Bench configuration to update workload information. The path can be specified in `oltpbench_config` in the driver configuration.
+Currently we use [oltpbench](https://github.com/oltpbenchmark/oltpbench) to run workloads in the observation period (default is 5mins). You may change OLTP-Bench configuration to update workload information. The path can be specified in `oltpbench_config` in the driver configuration. Notice that you should also increase `max_connections` in the database configuration if you increase `scale_factor` or `terminal` in the OLTP-Bench configuration.
+
+You can follow the [instruction](https://github.com/oltpbenchmark/oltpbench/wiki/Quickstart) here to build Oltp-Bench and load the database.
+```
+ant
+./oltpbenchmark -b tpcc -c config/tpcc_config_postgres.xml --create=true --load=true
+```
+
 
 #### Run Loops
 After setting the above three configurations, you can run the loop in the description above. In each loop, it collects target DBMS info, uploads to the server, gets new recommended configuration, installs the config and restarts DBMS. Users can continue to run loops until they are satisfied with the recommended configuration. Functions are defined in the driver file ottertune/client/driver/fabfile.py
@@ -32,34 +39,3 @@ After setting the above three configurations, you can run the loop in the descri
 
 #### Ubuntu
 See [Linux Quick Start](https://github.com/cmu-db/ottertune/wiki/Linux-Quick-Setup) in the Wiki Page.
-
-#### Amazon Linux/CentOS
-* Install and start Postgres. (Note: You can use Postgres 9.2 ~ 9.6 or Postgres 10.0. Here is an example of installing Postgres 9.3.)
-
-`sudo yum install postgresql93-devel.x86_64 postgresql93.x86_64 postgresql93-server.x86_64 postgresql-server`
-
-`sudo service postgresql93 initdb`
-
-`sudo service postgresql93 start`
-
-* Install git and ant
-
-`sudo yum install git.x86_64 ant.noarch`
-
-* Install fabric.
-
-`sudo pip install fabric==1.10.2`
-
-* Install java. (Note: you may need both Java 1.7 and Java 1.8. `oltpbench` compiles well with Java 1.7 and the driver currently only supports Java 1.8.)
-
-`sudo yum install java-1.7.0-openjdk.x86_64 java-1.7.0-openjdk-devel.x86_64 java-1.8.0-openjdk.x86_64 java-1.8.0-openjdk-devel.x86_64`
-
-* Install gradle.
-
-`wget https://services.gradle.org/distributions/gradle-3.4.1-bin.zip`
-
-`sudo mkdir /opt/gradle`
-
-`sudo unzip -d /opt/gradle gradle-3.4.1-bin.zip`
-
-`export PATH=$PATH:/opt/gradle/gradle-3.4.1/bin`
