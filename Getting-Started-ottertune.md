@@ -38,7 +38,7 @@ sudo rabbitmq-server -detached
 ```
 Then you can start the celery worker:
 ```
-python3 manage.py celery worker --loglevel=info --pool=threads
+python3 manage.py celery worker --loglevel=info --pool=threads --concurrency=1
 ``` 
 OtterTune has periodical ML tasks (i.e. knob identification and metrics pruning), which run every time period. You can use celery beat to start the periodical tasks.
 ```
