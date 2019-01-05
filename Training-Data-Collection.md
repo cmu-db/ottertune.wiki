@@ -1,3 +1,13 @@
+## Collecting Training Data
+You can upload existing training data to a no-tuning session. If you do not have data, you can generate training data with random sampling or LHS sampling(recommended).
+
+### Upload Existing Data
+If you have training data collected previously, you can upload them to a new no-tuning session. The data path is specified as `save_path` in the driver configuration. The following command will upload all the data in `save_path` to the server.
+```
+fab upload_batch
+```
+
+
 ### Random Sampling
 OtterTune can generate random configurations if there is no training data. You can choose `randomly generate` session when creating a new session. It gets min/max value from the server-side knob fixture and randomly choose a value within the range. With the default knob fixture like ottertune/server/website/website/fixtures/postgres-96_knobs.json, it cannot work well because the min/max value of knobs in the fixture are not appropriate for tuning. e.g. min value of shared_buffers is 128kB and max value is several PB. Besides, it randomly generate configurations for all knobs in the fixture, instead of some important ones. 
 
