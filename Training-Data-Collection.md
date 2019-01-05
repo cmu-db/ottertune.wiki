@@ -1,3 +1,10 @@
+### Random Sampling
+OtterTune can generate random configurations if there is no training data. You can choose `randomly generate` session when creating a new session. It gets min/max value from the server-side knob fixture and randomly choose a value within the range. With the default knob fixture like ottertune/server/website/website/fixtures/postgres-96_knobs.json, it cannot work well because the min/max value of knobs in the fixture are not appropriate for tuning. e.g. min value of shared_buffers is 128kB and max value is several PB. Besides, it randomly generate configurations for all knobs in the fixture, instead of some important ones. 
+
+One possible way is to refactor the server-side knob fixture, remain the knobs you may tune, and change the min/max values to the reasonable range according to your hardware. Another way is to use LHS sampling as described below, you can specify a LHS knob file in the client side for tuning. 
+      
+
+
 ### Latin-Hypercube Sampling
 When collecting training data from scratch, the latin-hypercube sampling(LHS) is a smarter way than the random sampling.  LHS spreads the sample points more evenly across all possible values. We use pyDOE library, more details can be found [here](https://pythonhosted.org/pyDOE/randomized.html#latin-hypercube).
 
