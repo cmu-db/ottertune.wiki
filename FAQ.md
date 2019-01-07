@@ -12,3 +12,7 @@
 
    A brief answer is to add a collector in the client side, and a parser in the server side. OtterTune also needs knob and metric fixture of the target database. You do not need to collect all the information of knobs/metrics, start with some important ones.
    This PR is an example to support SAP HANA. (https://github.com/cmu-db/ottertune/pull/194) 
+
+3. How to define a new target objective besides throughput and latency ?
+
+   This PR has some description. (https://github.com/cmu-db/ottertune/pull/182)
