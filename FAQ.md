@@ -15,4 +15,4 @@
 
 3. How to define a new target objective besides throughput and latency ?
 
-   This PR has some description. (https://github.com/cmu-db/ottertune/pull/182)
+   You can define your own function as a target objective, you should collect its information in the client side. This PR has some description. (https://github.com/cmu-db/ottertune/pull/182)
