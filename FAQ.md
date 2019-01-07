@@ -7,3 +7,8 @@
    ```
  
     This is because the value in metric_after.json is smaller than that in metric_before.json, the change is smaller than 0. If the metric type is MetricType.COUNTER, we calculate the change and require it is positive. Otherwise we set the metric as the value in metric_after.json. Thus, you can fix it by changing the metric type as 2 (MetricType.INFO) or 3 (MetricType.STATISTICS) in the metric fixture. 
+
+2. How to tune a new database ? 
+
+   A brief answer is to add a collector in the client side, and a parser in the server side. OtterTune also needs knob and metric fixture of the target database. You do not need to collect all the information of knobs/metrics, start with some important ones.
+   This PR is an example to support SAP HANA. (https://github.com/cmu-db/ottertune/pull/194) 
