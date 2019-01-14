@@ -21,7 +21,7 @@ Sample configuration files are under the directory `ottertune/client/controller/
 Driver Configuration file is located at `ottertune/client/driver/driver_config.json`. It includes your database information, `oltpbench` information, and controller information. `upload_url` is the url of OtterTune server website, `upload_code`is unique in each session of the server website. You can set `save_path` to save collected information of target DBMSs for each trial loop. 
 
 #### OLTP-Bench Configuration
-Currently we use [oltpbench](https://github.com/oltpbenchmark/oltpbench) to run workloads in the observation period (default is 5mins). You may change OLTP-Bench configuration to update workload information. The path can be specified in `oltpbench_config` in the driver configuration. Notice that you should also increase `max_connections` in the database configuration if you increase `scale_factor` or `terminal` in the OLTP-Bench configuration.
+Currently we use [oltpbench](https://github.com/oltpbenchmark/oltpbench) to run workloads in the observation period (default is 5mins). You may change OLTP-Bench configuration to update workload information. The path can be specified in `oltpbench_config` in the driver configuration. Notice that you should also ***increase `max_connections` in the database configuration*** if you increase `scale_factor` or `terminal` in the OLTP-Bench configuration.
 
 You can follow the [instruction](https://github.com/oltpbenchmark/oltpbench/wiki/Quickstart) here to build Oltp-Bench and load the database.
 ```
