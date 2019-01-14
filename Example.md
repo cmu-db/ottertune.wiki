@@ -25,6 +25,7 @@ You should specify controller configuration, driver configuration, and OLTP-Benc
 <scalefactor>200</scalefactor>  # Scale Factor in TPC-C
 <terminals>50</terminals>   # 50 concurrent terminals
 ```
+Also, we restore database every 10 loops as default. (question 4 in [FAQ](https://github.com/cmu-db/ottertune/wiki/FAQ#4-the-throughput-decreases-over-time-when-running-tpcc-benchmark---when-should-i-reload-the-database-))
 
 
 ### Server-side
