@@ -16,6 +16,7 @@
 ### Development 
 * [Getting Started](https://github.com/cmu-db/ottertune/wiki/Getting-Started-ottertune)
 * [Collecting Training Data](https://github.com/cmu-db/ottertune/wiki/Training-Data-Collection)
+* [End-to-End Example](https://github.com/cmu-db/ottertune/wiki/Example)
 * [FAQ](https://github.com/cmu-db/ottertune/wiki/FAQ)
 
 ### Development Notes
