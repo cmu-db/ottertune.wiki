@@ -24,3 +24,4 @@
 * [Server-side](https://github.com/cmu-db/ottertune/wiki/server-side)
 * [Client-side](https://github.com/cmu-db/ottertune/wiki/client-side)
 * [ML Pipeline](https://github.com/cmu-db/ottertune/wiki/ML-Pipeline)
+* [OLTPBenchmark Configurations](https://github.com/cmu-db/ottertune/wiki/OLTPBenchmark-Configurations)
