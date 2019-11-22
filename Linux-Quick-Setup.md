@@ -2,8 +2,7 @@ OtterTune is comprised of two components: client side and server side. OtterTune
 
 ## Linux Quick Setup
 - Platform: Ubuntu Linux 16.04+ (64-bit)
-- Python3: OtterTune requires Python 3.5+, the default Python3 version of Ubuntu Linux 16.04 is Python 3.5.
-If your Python3 version does not meet the requirement, we recommend to use virtual enviroments like [pyenv](https://github.com/pyenv/pyenv) and [virtualenv](https://github.com/pyenv/pyenv-virtualenv) 
+- Python3: OtterTune requires Python 3.6+
 
 
 ### Clone OtterTune repo
