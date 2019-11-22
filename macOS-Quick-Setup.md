@@ -1,6 +1,6 @@
 ## macOS Quick Setup
 - Platform: macOS 10.12+ (64-bit)
-- Python3: OtterTune requires Python 3.5+
+- Python3: OtterTune requires Python 3.6+
   ```
   brew update
   brew install python3
